@@ -1,0 +1,19 @@
+# editor
+.idea/
+.vscode/
+*.swp
+.DS_Store
+
+# kustomize build outputs (we never commit rendered yaml)
+**/build/
+**/rendered.yaml
+
+# secrets (sealed secrets are fine - those ARE encrypted at rest)
+*.key
+*.pem
+*.env
+*.env.local
+
+# helm artifacts (we don't keep packaged charts here)
+*.tgz
+charts/
