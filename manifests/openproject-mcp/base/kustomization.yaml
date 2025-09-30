@@ -1,10 +1,11 @@
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 
-# Just the namespace for now. Workload manifests grown in follow-up commits.
+# Namespace + SA. Workload (deployment/service) grown in follow-ups.
 
 resources:
   - namespace.yaml
+  - serviceaccount.yaml
 
 commonLabels:
   app.kubernetes.io/name: openproject-mcp
