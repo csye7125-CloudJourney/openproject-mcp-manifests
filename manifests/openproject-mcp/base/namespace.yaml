@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: openproject-mcp
+  labels:
+    # istio sidecar injection on
+    istio-injection: enabled
+    # pod security admission - restricted profile baseline
+    pod-security.kubernetes.io/enforce: restricted
+    pod-security.kubernetes.io/enforce-version: latest
+    pod-security.kubernetes.io/audit: restricted
+    pod-security.kubernetes.io/warn: restricted
+    app.kubernetes.io/name: openproject-mcp
+    app.kubernetes.io/part-of: openproject-mcp-platform

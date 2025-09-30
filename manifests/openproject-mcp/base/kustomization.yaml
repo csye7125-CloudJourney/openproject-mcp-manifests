@@ -1,0 +1,19 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+# Namespace ends up set by overlays - leaving unset here so the namespace
+# manifest itself isn't rewritten with a name conflict.
+
+resources:
+  - namespace.yaml
+  - serviceaccount.yaml
+  - deployment.yaml
+  - service.yaml
+
+commonLabels:
+  app.kubernetes.io/name: openproject-mcp
+  app.kubernetes.io/part-of: openproject-mcp-platform
+
+images:
+  - name: gsst3ja/openproject-mcp
+    newTag: v0.1.0  # overlays override
