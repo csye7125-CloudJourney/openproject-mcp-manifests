@@ -1,12 +1,13 @@
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 
-# Namespace + SA + workload. Service added in follow-up.
+# Full base - ns, SA, deployment, service. Overlays patch tag + replicas.
 
 resources:
   - namespace.yaml
   - serviceaccount.yaml
   - deployment.yaml
+  - service.yaml
 
 commonLabels:
   app.kubernetes.io/name: openproject-mcp
