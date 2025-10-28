@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: openproject-mcp
+spec:
+  template:
+    spec:
+      containers:
+        - name: mcp-server
+          # dev: tight requests (cheap nodes), generous limits for spike testing
+          resources:
+            requests:
+              cpu: 50m
+              memory: 96Mi
+            limits:
+              cpu: 500m
+              memory: 256Mi
+          env:
+            - name: LOG_LEVEL
+              value: "DEBUG"
+            - name: ENV
+              value: "dev"

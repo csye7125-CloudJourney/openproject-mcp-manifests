@@ -1,0 +1,33 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+# dev overlay - 1 replica, debug logging, latest semver allowed
+namespace: openproject-mcp
+
+resources:
+  - ../../base
+
+namePrefix: dev-
+
+commonLabels:
+  environment: dev
+  app.kubernetes.io/instance: openproject-mcp-dev
+
+commonAnnotations:
+  # surfaced in `kubectl describe` so on-call can tell which overlay deployed
+  openproject-mcp.t3ja.com/env: dev
+  openproject-mcp.t3ja.com/managed-by: argocd
+
+images:
+  - name: gsst3ja/openproject-mcp
+    newTag: v0.1.0  # argocd-image-updater bumps this when new tags appear
+
+patches:
+  - path: patches/replicas.yaml
+    target:
+      kind: Deployment
+      name: openproject-mcp
+  - path: patches/resources.yaml
+    target:
+      kind: Deployment
+      name: openproject-mcp
