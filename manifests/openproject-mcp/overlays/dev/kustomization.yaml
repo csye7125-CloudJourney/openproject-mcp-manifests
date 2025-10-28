@@ -20,7 +20,7 @@ commonAnnotations:
 
 images:
   - name: gsst3ja/openproject-mcp
-    newTag: v0.1.0  # argocd-image-updater bumps this when new tags appear
+    newTag: v0.4.2  # argocd-image-updater bumps this when new tags appear
 
 patches:
   - path: patches/replicas.yaml
