@@ -16,19 +16,11 @@ manifests/openproject-mcp/
 
 ## Why kustomize and not Helm?
 
-The companion Helm chart lives in `openproject-mcp-charts` (published via
-GitHub Pages) and is the "downstream consumer" path. The manifests repo
-is the path **ArgoCD** uses to deploy our own envs.
-
-Kustomize-only here for two reasons:
-1. ArgoCD image-updater writes back to a kustomize-style image field
-   cleanly. With Helm we'd be patching values.yaml which is messier.
-2. No template logic in the deploy path - the manifests repo shows the
-   exact YAML that goes to the cluster, no rendering step. Easier to
-   review in a PR.
-
-The two paths render the same workload type-by-type; chart consumers and
-ArgoCD see the same Deployment, just produced differently.
+ArgoCD image-updater writes back to a kustomize-style image field cleanly,
+and there's no template logic in the deploy path so the repo shows the
+exact YAML that goes to the cluster. Easier to review in a PR. The main
+repo's Helm chart still exists for non-ArgoCD installs but isn't what
+gets deployed to our own envs.
 
 ## ArgoCD wiring
 
@@ -81,8 +73,5 @@ Prod has not been promoted yet - waiting on first end-to-end SLO bake.
 
 ## See also
 
-- `github.com/gssteja/openproject-mcp` - source code, Dockerfile, Jenkinsfile,
-  Helm chart, argocd Application definitions
-- `github.com/gssteja/openproject-mcp-charts` - published Helm chart repo
-  (for downstream consumers, not our own deploys)
+- `github.com/gssteja/openproject-mcp` - source code, Dockerfile, Jenkinsfile, Helm chart, argocd Application definitions
 - `github.com/gssteja/openproject-mcp-operator` - Go operator + CRD
