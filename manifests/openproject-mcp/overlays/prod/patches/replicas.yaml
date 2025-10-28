@@ -1,0 +1,7 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: openproject-mcp
+spec:
+  # 3 replicas - HPA can scale up further but base sits at 3 across 3 AZs
+  replicas: 3

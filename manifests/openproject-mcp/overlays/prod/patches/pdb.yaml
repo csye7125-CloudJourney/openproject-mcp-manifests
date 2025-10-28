@@ -1,0 +1,13 @@
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: openproject-mcp
+spec:
+  # at least 2 pods up during any voluntary disruption (node drain, upgrade)
+  # paired with replicas: 3 base + HPA, this prevents a single drain from
+  # taking the service below the SLO target
+  minAvailable: 2
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: openproject-mcp
+      app.kubernetes.io/component: server

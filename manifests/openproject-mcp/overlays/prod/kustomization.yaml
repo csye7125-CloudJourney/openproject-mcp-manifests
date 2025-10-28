@@ -1,0 +1,33 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+# prod - 3 replicas across 3 AZs + PDB. Only stable semver, manual promotion.
+namespace: openproject-mcp
+
+resources:
+  - ../../base
+  - patches/pdb.yaml
+
+namePrefix: prod-
+
+commonLabels:
+  environment: prod
+  app.kubernetes.io/instance: openproject-mcp-prod
+
+commonAnnotations:
+  openproject-mcp.t3ja.com/env: prod
+  openproject-mcp.t3ja.com/managed-by: argocd
+
+images:
+  - name: gsst3ja/openproject-mcp
+    newTag: v0.1.0  # bumped manually via PR, image-updater is report-only here
+
+patches:
+  - path: patches/replicas.yaml
+    target:
+      kind: Deployment
+      name: openproject-mcp
+  - path: patches/resources.yaml
+    target:
+      kind: Deployment
+      name: openproject-mcp
