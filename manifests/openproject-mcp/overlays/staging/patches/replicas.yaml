@@ -1,0 +1,7 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: openproject-mcp
+spec:
+  # 2 replicas - mirror prod min for honest staging signal
+  replicas: 2
