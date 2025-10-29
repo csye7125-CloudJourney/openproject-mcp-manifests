@@ -19,7 +19,7 @@ commonAnnotations:
 
 images:
   - name: gsst3ja/openproject-mcp
-    newTag: v0.1.0  # image-updater bumps from dev success path
+    newTag: v0.4.0  # image-updater bumps from dev success path (last green release)
 
 patches:
   - path: patches/replicas.yaml
