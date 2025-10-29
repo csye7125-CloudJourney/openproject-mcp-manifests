@@ -81,8 +81,8 @@ Prod has not been promoted yet - waiting on first end-to-end SLO bake.
 
 ## See also
 
-- `github.com/t3ja/openproject-mcp` - source code, Dockerfile, Jenkinsfile,
+- `github.com/gssteja/openproject-mcp` - source code, Dockerfile, Jenkinsfile,
   Helm chart, argocd Application definitions
-- `github.com/t3ja/openproject-mcp-charts` - published Helm chart repo
+- `github.com/gssteja/openproject-mcp-charts` - published Helm chart repo
   (for downstream consumers, not our own deploys)
-- `github.com/t3ja/openproject-mcp-operator` - Go operator + CRD
+- `github.com/gssteja/openproject-mcp-operator` - Go operator + CRD
