@@ -69,6 +69,16 @@ git push
 
 ArgoCD picks up within 3m on default poll interval.
 
+## Current image tags (state at last sync)
+
+| Env     | Image tag | Source                     |
+|---------|-----------|----------------------------|
+| dev     | v0.4.2    | image-updater (semver-rc)  |
+| staging | v0.4.0    | image-updater (semver)     |
+| prod    | v0.1.0    | manual PR (still on init)  |
+
+Prod has not been promoted yet - waiting on first end-to-end SLO bake.
+
 ## See also
 
 - `github.com/t3ja/openproject-mcp` - source code, Dockerfile, Jenkinsfile,
