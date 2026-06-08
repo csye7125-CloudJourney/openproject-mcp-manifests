@@ -73,5 +73,5 @@ Prod has not been promoted yet - waiting on first end-to-end SLO bake.
 
 ## See also
 
-- `github.com/csye7125-CloudJourney/openproject-mcp` - source code, Dockerfile, Jenkinsfile, Helm chart, argocd Application definitions
-- `github.com/csye7125-CloudJourney/openproject-mcp-operator` - Go operator + CRD
+- [`openproject-mcp`](https://github.com/csye7125-CloudJourney/openproject-mcp) - source code, Dockerfile, Jenkinsfile, Helm chart, argocd Application definitions
+- [`openproject-mcp-operator`](https://github.com/csye7125-CloudJourney/openproject-mcp-operator) - Go operator + CRD
